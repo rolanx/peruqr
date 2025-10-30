@@ -1,0 +1,761 @@
+@charset "UTF-8";
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0C4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1y4n.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1y4n.ttf) format('truetype');
+}
+/*
+  Con este reset vamos a resolver:
+    👉 Unificar el uso de Custom Properties
+    👉 Problemas de box-model más generales
+    👉 Problemas con imagenes, vídeos e iconos svg
+    👉 Problemas con tipografías y etiquetas input en formularios
+    👉 Unificar la tipografía de todas las etiquetas de una web
+*/
+/* Aquí definimos las Custom properties */
+:root {
+  --negro: #393939;
+  /* Tipografía */
+  --tipo-principal: 'Open Sans', sans-serif;
+  --tipo-secundaria: Verdana;
+}
+/* Las adaptamos al modo oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --negro: #ececec;
+  }
+}
+/* Opcional */
+/* Configuramos si un usuario ha activado el modo alto contraste. (WD) */
+/* Opcional */
+/* Desactivamos los animations en el caso de que el usuario haya configurado el modo sin animation */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    -webkit-animation: none !important;
+    animation: none !important;
+    -webkit-transition: none !important;
+    transition: none !important;
+  }
+}
+.transition {
+  transition: all 0.2s ease-out;
+}
+/* Reseteamos los margin y paddings de todas las etiquetas */
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  vertical-align: baseline;
+  font-family: 'Open Sans', sans-serif;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+  outline: none;
+}
+/* Evitamos problemas con las imagenes */
+img,
+picture,
+video,
+iframe,
+figure {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+  /* opcional */
+  -o-object-fit: cover;
+  object-fit: cover;
+  /* opcional */
+  -o-object-position: center center;
+  object-position: center center;
+}
+/* Reseteamos los enlaces para funcionar como cajas... */
+a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  font-size: inherit;
+}
+/* ... excepto los que se encuentran en párrafos */
+p a {
+  display: inline;
+}
+/* Quitamos los puntos de los <li> */
+li {
+  list-style-type: none;
+}
+/* Configuramos anclas suaves */
+html {
+  scroll-behavior: smooth;
+}
+/* Desactivamos estilos por defecto de las principales etiquetas de texto */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+strong,
+blockquote,
+i,
+b,
+u,
+em {
+  font-size: 1em;
+  font-weight: inherit;
+  font-style: inherit;
+  text-decoration: none;
+  color: inherit;
+}
+/* Evitamos problemas con los pseudoelementos de quotes */
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+/* Configuramos el texto que seleccionamos */
+::-moz-selection {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+::selection {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+/* Nivelamos problemas de tipografías y colocación de formularios */
+form,
+input,
+textarea,
+select,
+button,
+label {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+/* Reseteamos las tablas */
+table,
+tr,
+td {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+/* Evitamos problemas con los SVG */
+svg {
+  width: 100%;
+  display: block;
+  fill: currentColor;
+}
+/* (Probándolo, no usar en producción) En el caso de añadir una  */
+/* p svg{
+  display: inline;
+  width: initial;
+} */
+/* Configuramos la tipografía para toda la web */
+body {
+  background-color: #000000;
+  font-family: var(--tipo-principal);
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h2 {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+nav {
+  background-color: rgba(0, 0, 0, 0.7);
+  position: absolute;
+  width: 100%;
+  z-index: 3;
+}
+nav .logo {
+  width: 150px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: block;
+}
+header {
+  background: #0000;
+  text-align: center;
+  margin: 0 auto;
+  position: relative;
+  transition: all 0.2s ease-out;
+}
+header .background {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+header .principal {
+  text-align: center;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 40px 40px 0 40px;
+  position: relative;
+  z-index: 6;
+}
+header .principal .theme_name {
+  max-width: 280px;
+  margin: 0 auto;
+  position: relative;
+  margin-top: 68px;
+}
+header .principal .foto_principal {
+  width: 100%;
+  max-width: 400px;
+  MAX-HEIGHT: 500PX;
+  object-fit: fill;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: -74px;
+}
+section {
+  background-color: #958c99;
+  position: relative;
+  color: #ffff;
+}
+section .contenido {
+  max-width: calc(100% - 42%);
+  text-align: center;
+}
+#detalles {
+  margin-top: -80px;
+  padding: 100px 40px 60px;
+  background: #1f4a4a;
+  background: linear-gradient(180deg, #1f4a4a 29%, #412929 94%);
+  display: flex;
+  justify-content: flex-end;
+}
+#detalles .personaje {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: 40%;
+  z-index: 6;
+}
+#fotos {
+  display: flex;
+  justify-content: flex-start;
+  padding: 20px 0 0 20px;
+}
+#fotos .personaje {
+  max-width: calc(40% + 20px);
+  z-index: 6;
+  margin-top: -40px;
+}
+.fotos_container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.fotos_container img {
+  padding: 0px;
+  width: calc(50% - 10px);
+  height: 100px;
+  margin-bottom: 0px;
+  margin-left: 0px;
+  background-color: #000000;
+}
+#videos {
+  background-color: cadetblue;
+  padding: 20px 10px 20px 20px;
+}
+#videos .personaje {
+  margin-top: -60px;
+}
+.videos_container {
+  padding: 20px 40px 20px 20px;
+}
+.videos_container video {
+  background: aquamarine;
+  margin-bottom: 0px;
+}
+/* =======================================================
+   THEME HALLOWEEN — estilos equivalentes a tu diseño original
+   Vista usa clases genéricas:
+   - .hero (antes: header)
+   - .hero__bg (antes: header .background)
+   - .hero__content (antes: header .principal)
+   - .hero__logo-evento (antes: header .principal .theme_name)
+   - .hero__media (antes: header .principal .foto_principal)
+   - .hero__decor (marco/calabazas opcional)
+   ======================================================= */
+/* NAV: lo dejamos como estaba (no tocamos) */
+/* HERO base (equivalente a header {...}) */
+.hero {
+  background: transparent;
+  /* antes: background:#0000 */
+  text-align: center;
+  /* antes: text-align:center */
+  margin: 0 auto;
+  /* antes: margin:0 auto */
+  position: relative;
+  /* antes: position:relative */
+  transition: all 0.2s ease-out;
+  /* antes: transition: all 0.2s ease-out */
+  min-height: 420px;
+  /* ajuste mínimo para asegurar presencia del fondo */
+  overflow: hidden;
+  /* por seguridad visual del decor */
+}
+/* Fondo del hero (equivalente a header .background) */
+.hero__bg {
+  position: absolute;
+  /* antes: position:absolute */
+  z-index: -1;
+  /* antes: z-index:-1 */
+  left: 0;
+  /* antes: left:0 */
+  top: 0;
+  /* antes: top:0 */
+  width: 100%;
+  /* antes: width:100% */
+  height: 100%;
+  /* antes: height:100% */
+  object-fit: cover;
+  /* mantener cobertura total */
+  object-position: center center;
+}
+/* Contenedor principal (equivalente a header .principal) */
+.hero__content {
+  text-align: center;
+  /* antes: text-align:center */
+  margin: 0 auto;
+  /* antes: margin:0 auto */
+  border-radius: 10px;
+  /* antes: border-radius:10px */
+  overflow: hidden;
+  /* antes: overflow:hidden */
+  padding: 40px 40px 0 40px;
+  /* antes: padding:40px 40px 0 40px */
+  position: relative;
+  /* antes: position:relative */
+  z-index: 6;
+  /* antes: z-index:6 */
+  max-width: 720px;
+  /* pequeño plus para centrar mejor en desktop */
+}
+/* Logo/sticker de evento (equivalente a header .principal .theme_name) */
+.hero__logo-evento {
+  max-width: 280px;
+  /* antes: max-width:280px */
+  margin: 0 auto;
+  /* antes: margin:0 auto */
+  position: relative;
+  /* antes: position:relative */
+  margin-top: 68px;
+  /* antes: margin-top:68px */
+  display: block;
+}
+/* Media principal (equivalente a header .principal .foto_principal) */
+.hero__media {
+  width: 100%;
+  /* antes: width:100% */
+  max-width: 400px;
+  /* antes: max-width:400px */
+  max-height: 500px;
+  /* antes: MAX-HEIGHT:500PX */
+  object-fit: fill;
+  /* antes: object-fit: fill (respetamos tu elección) */
+  margin: 0 auto;
+  /* antes: margin:0 auto */
+  border-radius: 20px;
+  /* antes: border-radius:20px */
+  overflow: hidden;
+  /* antes: overflow:hidden */
+  margin-top: -74px;
+  /* antes: margin-top:-74px (para solapar bajo el logo) */
+  display: block;
+  background: #000;
+  /* para evitar parpadeo al cargar imagen/video */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  /* sutil, no existía pero ayuda al contraste */
+}
+/* Decor opcional (no existía en tu CSS de header; se alinea con tu estilo general) */
+.hero__decor {
+  position: absolute;
+  right: 12px;
+  top: 40px;
+  max-width: 200px;
+  pointer-events: none;
+  opacity: 0.95;
+  z-index: 7;
+  /* sobre el media, bajo el nav */
+}
+/* RESPONSIVE: replica tu comportamiento y mejora un poco en pantallas medias */
+@media (min-width: 768px) {
+  .hero__content {
+    padding-top: 40px;
+  }
+  .hero__logo-evento {
+    max-width: 320px;
+    margin-top: 72px;
+  }
+  .hero__media {
+    max-width: 440px;
+    margin-top: -78px;
+  }
+  .hero__decor {
+    max-width: 240px;
+    top: 28px;
+    right: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero__content {
+    max-width: 800px;
+  }
+  .hero__logo-evento {
+    max-width: 360px;
+  }
+  .hero__media {
+    max-width: 480px;
+  }
+  .hero__decor {
+    max-width: 280px;
+  }
+}
+/*======================================================
+======================================================
+======================================================
+======================================================
+
+   
+/* === DETALLES === */
+/* --- Detalles (tu gradiente/espaciado original) --- */
+#detalles {
+  margin-top: -80px;
+  padding: 130px 40px 60px;
+  background: linear-gradient(180deg, #1f4a4a 29%, #412929 94%);
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  color: #fff;
+}
+#detalles .contenido {
+  max-width: calc(100% - 42%);
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+#detalles h2 {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+#detalles p {
+  line-height: 1.5;
+  opacity: 0.95;
+}
+/* --- Personajes genéricos (hermano del contenido) --- */
+.personaje {
+  position: absolute;
+  bottom: 0;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+.personaje-left {
+  left: 0;
+}
+.personaje-right {
+  right: 0;
+}
+/* Tamaños/offsets “en duro” por sección (para que se vea como tu captura) */
+#detalles .personaje {
+  max-width: 40%;
+  transform: translateY(6%);
+}
+#fotos .personaje {
+  max-width: 40%;
+  margin-top: -40px;
+}
+#videos .personaje {
+  max-width: 40%;
+  margin-top: -60px;
+}
+/* --- FOTOS: 2 por fila en desktop, 1 en pantallas estrechas --- */
+#fotos {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 20px 10px 20px 20px;
+  color: #fff;
+}
+.fotos_content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1000px;
+}
+.fotos_container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+}
+/* Tile cuadrado redondeado como tu captura */
+.foto_item {
+  width: calc(50% - 12px);
+  height: 160px;
+  /* 2 por fila en móvil ancho medio */
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.foto_item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+/* En pantallas más anchas, 3–4 por fila si deseas
+   (ajusta si quieres mantener siempre 2 por fila) */
+@media (min-width: 768px) {
+  .foto_item {
+    width: calc(33.333% - 12px);
+    height: 180px;
+  }
+}
+@media (min-width: 1024px) {
+  .foto_item {
+    width: calc(25% - 12px);
+    height: 190px;
+  }
+}
+/* --- VIDEOS (mismo estilo) --- */
+#videos {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 20px 0 0 20px;
+  color: #fff;
+  background: #2f4950;
+  /* o el que usaste */
+}
+.videos_content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1000px;
+}
+.videos_container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-right: 20px;
+}
+.video_item {
+  width: calc(50% - 12px);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.video_item video {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+@media (min-width: 768px) {
+  .video_item video {
+    height: 180px;
+  }
+}
+@media (min-width: 1024px) {
+  .video_item video {
+    height: 190px;
+  }
+}
+/* ----- MODAL fondo oscuro ----- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.modal-backdrop.show {
+  display: flex;
+}
+/* ----- contenido ----- */
+.modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  background: #000;
+}
+.modal-content img,
+.modal-content video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+/* ----- cerrar ----- */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  z-index: 5;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+}
+/* animación */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.modal-content-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.modal-btn {
+  background: #ff6a00;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.modal-btn:hover {
+  background: #ff8800;
+}
+/* ==== CTA ==== */
+.cta {
+  background: linear-gradient(180deg, #3a2830 0%, #1b1b1f 100%);
+  color: #fff;
+  padding: 28px 20px 36px;
+  text-align: center;
+}
+.cta__wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.cta__title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+.cta__subtitle {
+  opacity: 0.9;
+  margin-bottom: 16px;
+}
+.cta__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cta__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.cta__btn:active {
+  transform: scale(0.98);
+}
+.cta__btn--wa {
+  background: #25D366;
+  color: #0b2f1b;
+}
+.cta__btn--share {
+  background: #f59e0b;
+  color: #1b0f00;
+}
+.cta__btn--copy {
+  background: #94a3b8;
+  color: #0b1220;
+}
+.cta__btn--wa:hover {
+  filter: brightness(1.05);
+}
+.cta__btn--share:hover {
+  filter: brightness(1.05);
+}
+.cta__btn--copy:hover {
+  filter: brightness(1.05);
+}

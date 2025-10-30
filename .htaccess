@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Base (porque estás en http://localhost/peruqr/)
+RewriteBase /peruqr/
+
+# Si el archivo/carpeta existe, servirlo normal
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Captura /segmento/ -> index.php?segment=segmento
+RewriteRule ^([^/]+)/?$ index.php?segment=$1 [L,QSA]
